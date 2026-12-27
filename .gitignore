@@ -1,0 +1,21 @@
+# OS metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editor directories
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Node / tooling
+node_modules/
+npm-debug.log*
+.vercel/
+.env
+.env.*
+
+# Logs & temp
+*.log
+*.tmp
