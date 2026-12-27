@@ -68,12 +68,12 @@
     pipeline: {
       eyebrow: 'Module 01 · KYC / GSTIN / MSME Automation',
       title: 'Onboarding Pipeline',
-      subtitle: 'Track supplier verification stages, audit trails, and compliance clearance across active Indian vendors.'
+      subtitle: 'Track supplier onboarding stages, simulated KYC sample checks, and human review decisions across sample Indian vendors.'
     },
     risk: {
       eyebrow: 'Module 02 · Weighted Scoring Console',
       title: 'Risk Engine',
-      subtitle: 'Score active or hypothetical suppliers across five weighted risk dimensions with instant Grade A–D mapping.'
+      subtitle: 'Illustrative weighted scoring across five risk dimensions with Grade A–D mapping — advisory only, requiring human procurement approval.'
     },
     vault: {
       eyebrow: 'Module 03 · Central Compliance Repository',
@@ -461,9 +461,9 @@
         <div class="kpi-meta">Target under 7.0 days end-to-end</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">KYC Checks Verified <span class="mono" style="font-size:10.5px;">AUTO</span></div>
+        <div class="kpi-label">KYC Checks Verified <span class="mono" style="font-size:10.5px;">SIMULATED</span></div>
         <div class="kpi-value emerald">${verifiedPct}%</div>
-        <div class="kpi-meta">${verifiedChecks} of ${totalChecks} checks cleared</div>
+        <div class="kpi-meta">${verifiedChecks} of ${totalChecks} sample checks cleared</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label">High-Risk Flagged <span class="mono" style="font-size:10.5px;">C/D GRADE</span></div>
@@ -1694,7 +1694,7 @@
       riskScore: 32,
       checks: [
         { id: 'pan', label: 'PAN Verification (NSDL)', status: 'pending', ref: `${pan} · Awaiting submission`, updatedAt: now },
-        { id: 'gstin', label: 'GSTIN & Filing Status', status: 'pending', ref: `${gstin} · Queued for API check`, updatedAt: now },
+        { id: 'gstin', label: 'GSTIN & Filing Status', status: 'pending', ref: `${gstin} · Queued for simulated check`, updatedAt: now },
         { id: 'bank', label: 'Cancelled Cheque / Bank Penny-Drop', status: 'pending', ref: 'Awaiting cheque upload', updatedAt: now },
         { id: 'msme', label: 'MSME Udyam Classification', status: 'pending', ref: `${msmeStatus} · Pending verification`, updatedAt: now },
         { id: 'iso', label: 'ISO 9001 Quality Certificate', status: 'pending', ref: 'Awaiting certificate upload', updatedAt: now },

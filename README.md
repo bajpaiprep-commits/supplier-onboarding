@@ -2,7 +2,27 @@
 
 Swiss-precision web application for automating Indian enterprise supplier onboarding, PAN/GSTIN/MSME verification, weighted risk scoring, expiring compliance certificate management, and supply-chain spend intelligence.
 
+**Live Demo:** [https://supplier-onboarding-sable.vercel.app](https://supplier-onboarding-sable.vercel.app)
+
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fbajpaiprep-commits%2Fsupplier-onboarding)
+
+## Demo Status
+
+This repository is an **interactive frontend demo** running entirely in the browser with no live backend, government, or banking APIs connected:
+
+- **Simulated KYC & Compliance Checks:** PAN (NSDL), GSTIN/GSTR-3B filing status, Udyam/MSME classification, cancelled cheque / bank penny-drop, ISO 9001 certificates, and sanctions/watchlist entries use curated sample data for demonstration.
+- **Illustrative Risk Scoring:** The Risk Engine computes a deterministic weighted average (Grades A–D) from editable factor sliders and presets. Scores are advisory only and require human procurement approval.
+- **Local Persistence:** Supplier invites, check toggles, risk scores, renewal nudges, and pilot requests are persisted in browser `localStorage`. Use **Reset Demo Data** in the sidebar footer to restore the default seed dataset.
+
+## Production Roadmap
+
+To move from interactive demo to production enterprise deployment:
+
+- **Authorised Verification APIs:** Integrate licensed PAN, GSTIN/filing, Udyam/MSME, and bank account penny-drop providers with retry, timeout, and consent-token handling.
+- **Vendor Self-Service Consent & Document Portal:** Secure magic-link onboarding for suppliers to submit declarations, upload certificates, and record explicit verification consent.
+- **Immutable Audit Trails:** Server-side, append-only audit logging with actor identity, cryptographic timestamps, source API response references, and retention exports.
+- **Explainable Risk Governance:** Versioned weighting policies, approval workflows, override justifications, and dual-signoff gates for Grade C/D vendors.
+- **RBAC & Tenant Isolation:** SSO/SAML authentication, role-based permissions (`Procurement`, `Compliance`, `Finance`, `Admin`), and strict multi-tenant data isolation.
 
 ## Commercial Model
 

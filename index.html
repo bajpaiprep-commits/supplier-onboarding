@@ -8,6 +8,19 @@
     name="description"
     content="Vendorsure automates enterprise supplier onboarding, PAN/GSTIN/MSME KYC verification, compliance risk scoring, expiring document tracking, and supply-chain spend intelligence."
   />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Vendorsure — Enterprise Supplier Onboarding &amp; Risk Platform" />
+  <meta
+    property="og:description"
+    content="Interactive enterprise supplier onboarding demo featuring simulated PAN/GSTIN/MSME KYC checks, explainable weighted risk scoring, document expiry tracking, and spend intelligence."
+  />
+  <meta property="og:url" content="https://supplier-onboarding-sable.vercel.app" />
+  <meta name="twitter:card" content="summary" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%277%27%20fill%3D%27%2318181B%27%2F%3E%3Crect%20x%3D%274%27%20y%3D%2725%27%20width%3D%2724%27%20height%3D%273%27%20rx%3D%271.5%27%20fill%3D%27%231D4ED8%27%2F%3E%3Ctext%20x%3D%2716%27%20y%3D%2720.5%27%20text-anchor%3D%27middle%27%20fill%3D%27%23FFFFFF%27%20font-family%3D%27system-ui%2C-apple-system%2Csans-serif%27%20font-size%3D%2713.5%27%20font-weight%3D%27700%27%20letter-spacing%3D%27-0.5%27%3EVS%3C%2Ftext%3E%3C%2Fsvg%3E"
+  />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -53,6 +66,10 @@
     </div>
 
     <div class="header-right">
+      <span class="demo-pill" title="Interactive demo: KYC checks and risk scores are simulated locally in browser localStorage with no live government or banking API connected.">
+        <span class="demo-dot" aria-hidden="true"></span>
+        <span>Demo Mode<span class="demo-pill-detail"> · Simulated KYC</span></span>
+      </span>
       <span class="org-meta">Meridian Industrials Ltd · Procurement</span>
       <span class="avatar-pill" title="Meera Nair — Compliance Lead">MN</span>
     </div>
@@ -276,12 +293,22 @@
 
       <!-- VIEW 2: Risk Engine -->
       <section id="view-risk" class="view-panel" aria-labelledby="active-view-title">
+        <div class="trust-notice" role="note" style="margin-bottom:14px;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="16" x2="12" y2="12" />
+            <line x1="12" y1="8" x2="12.01" y2="8" />
+          </svg>
+          <div>
+            <strong>Illustrative Weighted Score:</strong> The Risk Engine computes a deterministic weighted average from the five sample factors and weighting profile below. Output grades (A–D) are advisory only and <strong>require human procurement approval</strong> before vendor activation or PO issuance.
+          </div>
+        </div>
         <div class="risk-layout">
           <div class="panel">
             <div class="panel-header">
               <div>
                 <h2 class="panel-title">Weighted Risk Factor Console</h2>
-                <p class="panel-subtitle">Scale runs 0 (lowest risk exposure) to 100 (critical risk exposure).</p>
+                <p class="panel-subtitle">Scale runs 0 (lowest risk exposure) to 100 (critical risk exposure). Inputs are illustrative demo values.</p>
               </div>
               <span class="mono" style="font-size:11.5px; color:var(--ink-tertiary);" id="risk-weight-sum">Weights: 100%</span>
             </div>
@@ -331,7 +358,7 @@
             <div class="panel">
               <div class="score-summary-box">
                 <div>
-                  <div class="field-label" style="margin-bottom:4px;">Composite Risk Score</div>
+                  <div class="field-label" style="margin-bottom:4px;">Illustrative Composite Score</div>
                   <div style="display:flex; align-items:baseline;">
                     <span class="score-big" id="risk-composite-score">0</span>
                     <span class="score-denom">/100</span>
@@ -352,7 +379,7 @@
             </div>
 
             <div class="mitigation-box">
-              <h3 class="panel-title" style="font-size:12.5px;">Automated Mitigation Controls</h3>
+              <h3 class="panel-title" style="font-size:12.5px;">Suggested Mitigation Controls</h3>
               <ul class="mitigation-list" id="risk-mitigation-list"></ul>
             </div>
           </div>
@@ -690,11 +717,22 @@
     </div>
 
     <div class="drawer-body" id="drawer-body">
+      <div class="trust-notice" role="note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" />
+          <line x1="12" y1="16" x2="12" y2="12" />
+          <line x1="12" y1="8" x2="12.01" y2="8" />
+        </svg>
+        <div>
+          <strong>Simulated Sample Checks:</strong> PAN, GSTIN, Udyam/MSME, bank penny-drop, and sanctions entries are simulated locally for demonstration. No live government or banking API is connected; updates persist only in <code class="mono">localStorage</code> and require human procurement approval.
+        </div>
+      </div>
+
       <div class="meta-grid" id="drawer-meta-grid"></div>
 
       <div>
         <div class="drawer-section-title">
-          <span>KYC &amp; Compliance Checks</span>
+          <span>KYC &amp; Compliance Checks (Simulated)</span>
           <span class="mono" id="drawer-completion-pct">0% complete</span>
         </div>
         <div class="progress-track" style="margin-bottom:10px; height:6px;">
@@ -705,7 +743,7 @@
 
       <div>
         <div class="drawer-section-title">
-          <span>Immutable Audit Trail</span>
+          <span>Audit Trail (Local Demo Log)</span>
           <span class="mono" id="drawer-audit-count">0 events</span>
         </div>
         <div class="audit-list" id="drawer-audit-list"></div>
